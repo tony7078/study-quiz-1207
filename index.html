@@ -131,63 +131,146 @@ const ESS=[
 <li>'인적 개입 보장'(제3조③)과 '주권'(명제 7)이라는 정책 요구를 공학자가 시험할 수 있는 요구사항으로 하나씩 번역하시오. 요구사항마다 측정 지표와 시험 방법을 밝히시오.<br><span class="small">※ 원본에 '명제 7'로 적혀 있으나 이 문항의 명제는 1~3번뿐입니다. 뜻으로는 명제 2로 보입니다.</span></li>
 <li>공학적 개선만으로는 풀리지 않고 제도가 바뀌어야 풀리는 문제를 하나 들고, 공학도로서 정책 결정자에게 무엇을 요구할지 제시하시오.</li></ol>`}
 ];
+// 서술형 소문항 9개 (k = ESS 주제 번호). a = 모범 답안(간결)
+const EQ=[
+{k:0,n:1,q:"42개월 중 기술·제도 시간의 비중을 계산하고, 배치 시점 체계가 몇 세대 뒤처지는지 밝히시오. 가장 먼저 줄일 단계 둘을 이유와 함께 고르시오.",
+a:`• 기술 6개월(③ 기능 구현) = <b>약 14%</b>, 제도 36개월(①②④⑤) = <b>약 86%</b>
+• 42 ÷ 12 = <b>약 3.5세대</b> 뒤처짐 → 배치 때 이미 3세대 이상 낡은 모델
+• 먼저 줄일 단계: <b>① 기술기획서 등재(12개월)·② 예산 편성(12개월)</b>
+  – 가장 길고(24개월, 57%), 개발 착수 <b>전</b>에 쓰이는 순수 대기 시간이라 줄이면 바로 세대 격차가 준다`},
+{k:0,n:2,q:"자료의 수단들이 표의 어느 단계를 줄이는지 대응시키고, 어떤 수단으로도 줄지 않고 남는 단계와 그 이유를 밝히시오.",
+a:`• ① 기획·과제 선정 ← 첨단전력법안 제6조(임무 중심 소요)·제8조(개략 설정 후 구체화), 국방AI법안 제14조(별도 획득절차)
+• ② 예산 ← 신속시범획득·신속소요 (단, 규정 제134조상 전력화는 예산편성일로부터 5년 → 여전히 예산 주기에 묶임)
+• ③ 연구개발 ← 제11조 최소기능품·순환개발, AX 스프린트(3–6개월)
+• ④ 시험평가 ← 제16조 실사용평가
+• <b>남는 단계: ⑤ 보안 인증·국방데이터 접근 승인</b>
+  – 획득 절차가 아니라 <b>기반(보안·데이터 거버넌스)</b>의 문제라 획득 수단으로는 안 줄어든다 (명제 3: 실증이 기반보다 앞서면 전력이 못 된다)`},
+{k:0,n:3,q:"검증·책임·예산 정당성 중 신속도입이 희생하는 것 하나를 골라 속도를 잃지 않는 보완 장치를 설계하고, 신속도입을 멈출 조건 하나를 제시하시오.",
+a:`• 희생되는 것: <b>검증</b> (시험평가를 실사용평가로 대체)
+• 보완 장치: 배치 <b>전</b> 고정 평가셋 통과 기준을 계약에 명시 + 최소기능품을 제한 부대에 먼저 배치하고 <b>운용 중 지속 평가</b>(오탐·미탐 로그) → 다음 순환개발에 반영
+  – 평가가 개발과 병행되므로 일정이 늘지 않는다
+• 멈출 조건: 운용 중 성능이 사전 기준 아래로 떨어지거나 <b>오판으로 인한 안전사고</b>가 1건이라도 나면 확대 배치 중단`},
+{k:1,n:1,q:"3대 위협을 '계약으로 막을 수 있는 것'과 '보유하지 않으면 막을 수 없는 것'으로 나누어 예산 당국에 답하시오. 앤트로픽 사례의 위험이 국적에서 나오는지 통제권에서 나오는지 판정하시오.",
+a:`• 계약으로 막을 수 있음: <b>② 데이터 종속</b> — 온프레미스 운용·데이터 반출 금지·국내 저장 조항
+• 보유해야만 막음: <b>① 기업 정책 변경</b>, <b>③ 유사시 공급 차단</b> — 공급사·그 정부의 결정은 계약으로 묶을 수 없다
+• 앤트로픽 사례: 미국 기업이 <b>미국 정부</b>와 충돌 → 국적이 같아도 위험 발생 → 위험은 <b>통제권의 소재</b>에서 나온다
+• 답: 계약은 싸고 성능이 높지만 통제권은 살 수 없다. 5% 성능 차는 지휘통제의 통제권을 사는 값이다`},
+{k:1,n:2,q:"인프라·모델 가중치·데이터·인터페이스·평가 다섯 계층 중 반드시 보유할 것과 빌려 써도 되는 것을 가르고, 표의 세 기능에 모델을 어떻게 달리 배치할지 제시하시오.",
+a:`• 반드시 보유: <b>데이터·인터페이스(연결 규약)·평가(평가셋)</b> (명제 1) + 지휘결심용 <b>모델 가중치</b>
+• 빌려 써도 됨: <b>인프라(GPU)</b>, 행정용 범용 모델
+• 기능별 배치 (계층 분업, 명제 3)
+  – 국방행정: 글로벌 상용 모델 계약 (중단 피해 = 업무 지연)
+  – 정보분석: 국산 모델 온프레미스 + 상용 모델 병행(이중화)
+  – 표적·지휘결심: <b>국산 전장 특화 모델 = 주권 코어</b>, 폐쇄망 운용 (중단 피해 = 작전 중단)`},
+{k:1,n:3,q:"자신의 방안이 실패하는 상황을 하나 들고, 방안을 뒤집어야 할 조건을 제시하시오.",
+a:`• 실패 상황: GPU를 전량 수입하므로 <b>GPU 공급이 끊기면</b> 보유한 모델도 학습·추론을 못 한다 → 주권 코어가 무력화
+• 뒤집을 조건: 국산 모델과 글로벌 모델의 격차가 평가셋에서 <b>작전 효과 차이</b>로 확인되고(예: 95% → 크게 하락), 공급사가 가중치 에스크로·정책 변경 금지 등 <b>통제권 보장</b>을 제공하면 → 지휘결심 계층도 계약 도입으로 전환`},
+{k:2,n:1,q:"설계안 (가)–(라) 중 셋을 골라 공학적 결함을 지적하고 수정안을 쓰시오.",
+a:`• (가) 단일 LLM이 전부 수행 → 결함: 인식은 LLM에 부적합, 환각, 단일 실패점, 단계별 검증 불가
+  → 수정: <b>특화 인식 모델 + RAG 기반 LLM 추천</b>으로 분리, MCP로 연결, 모듈별 평가셋
+• (나) 실시간 지속 학습 → 결함: 적 기만 데이터로 <b>오염</b>, 검증 안 된 모델이 작전 중 바뀜
+  → 수정: 운용 중 가중치 <b>고정</b>, 최신 상황은 RAG로 반영, 재학습(DAPT·SFT)은 오프라인에서 평가셋 통과 후 배포
+• (라) 승인 버튼 → 결함: 형식적 승인·<b>자동화 편향</b> (명제 1)
+  → 수정: 근거·불확실성 표시, 대안 방책 제시, 기각률·검토 시간을 측정`},
+{k:2,n:2,q:"'인적 개입 보장'(제3조③)과 '주권'을 시험 가능한 요구사항으로 하나씩 번역하고, 측정 지표와 시험 방법을 밝히시오.",
+a:`• 인적 개입 → 요구사항: 운용자는 모델의 <b>틀린 추천을 걸러낼 수 있어야</b> 한다
+  – 지표: 오답 주입 시 운용자 기각률(예: 90% 이상), 평균 검토 시간
+  – 시험: 레드팀 시나리오에 의도적 오답을 섞어 운용자 대상 시험
+• 주권 → 요구사항: <b>공급사 없이도</b> 운용·교체할 수 있어야 한다
+  – 지표: 외부망 차단 시 기능 유지율, 모델 교체 소요 시간, 자체 평가셋 성능
+  – 시험: 외부 연결 차단 시험 + 다른 모델로 교체 후 같은 평가셋으로 비교`},
+{k:2,n:3,q:"공학적 개선만으로는 풀리지 않고 제도가 바뀌어야 풀리는 문제를 하나 들고, 정책 결정자에게 무엇을 요구할지 제시하시오.",
+a:`• 문제: <b>국방데이터 접근 승인·보안 인증</b> — 데이터가 없으면 특화 학습·평가셋을 못 만드는데, 승인은 제도의 일이라 기술로 단축 불가
+• 요구: ① 데이터 등급(공개·비공개·비밀)별 접근 기준 명문화 ② 안심존(AX 거점)에서의 <b>사전 일괄 승인 경로</b> ③ 승인 기간 <b>상한</b>을 규정에 명시`}
+];
+const ALL=[...Q.map(q=>({...q,type:"s"})),...EQ.map(e=>({...e,type:"e",s:"서술형 "+["I","II","III"][e.k]+". "+ESS[e.k].t.replace(/^[IV]+\.\s*/,"")}))];
+const NS=Q.length;
 const KEY="dfai_bank_v1";
 let st=JSON.parse(localStorage.getItem(KEY)||"{}");
-st.wrong=st.wrong||{}; st.right=st.right||{}; st.memo=st.memo||{}; st.tries=st.tries||0;
+st.wrong=st.wrong||{}; st.right=st.right||{}; st.memo=st.memo||{}; st.emem=st.emem||{}; st.tries=st.tries||0;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const norm=x=>x.toLowerCase().replace(/[\s()（）\[\]'"`·.,\-_~]/g,"");
 const app=document.getElementById("app");
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const br=s=>s.replace(/\n/g,"<br>");
 function stem(q,show){return esc(q.t).replace("(___)",show?`(<span class="ans">${esc(q.a)}</span>)`:`(<span class="blank">　?　</span>)`)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setTitle(t){document.getElementById("ttl").textContent=t;document.getElementById("homeBtn").style.display=t==="국방 AI 문제은행"?"none":"inline-block"}
+function qtitle(it){return it.type==="s"?stem(it,true):`<b>[${esc(it.s)} ${it.n}]</b> ${esc(it.q)}`}
 
 function home(){
   setTitle("국방 AI 문제은행");
-  const mastered=Q.filter((_,i)=>st.right[i]&&!st.wrong[i]).length, wn=Object.keys(st.wrong).length;
+  const ms=Q.filter((_,i)=>st.right[i]&&!st.wrong[i]).length, me=EQ.filter((_,j)=>st.right[NS+j]&&!st.wrong[NS+j]).length, wn=Object.keys(st.wrong).length;
   app.innerHTML=`
   <div class="card"><div class="stat">
-    <div><b>${mastered}/${Q.length}</b><span>맞힌 단답형</span></div>
+    <div><b>${ms}/${NS}</b><span>단답형 맞힘</span></div>
+    <div><b>${me}/${EQ.length}</b><span>서술형 맞힘</span></div>
     <div><b>${wn}</b><span>오답노트</span></div>
-    <div><b>${st.tries}</b><span>모의고사 횟수</span></div></div>
-    <div class="bar" style="margin-top:12px"><i style="width:${mastered/Q.length*100}%"></i></div>
-    <div class="small">시험: 단답형 5문제(15문항 중 출제) · 서술형 1문제(3주제 중 출제)</div></div>
+    <div><b>${st.tries}</b><span>모의고사</span></div></div>
+    <div class="bar" style="margin-top:12px"><i style="width:${(ms+me)/ALL.length*100}%"></i></div>
+    <div class="small">시험: 단답형 5문제(15문항 중) · 서술형 1문제(3주제 중, 소문항 3개)</div></div>
   <div class="menu">
-    <button onclick="startQuiz('order')"><span class="ic">📘</span><b>순서대로 풀기</b><span>단답형 15문항 전체</span></button>
-    <button onclick="startQuiz('random')"><span class="ic">🔀</span><b>랜덤 풀기</b><span>15문항 순서 섞기</span></button>
-    <button onclick="startQuiz('mock')"><span class="ic">📝</span><b>모의고사</b><span>실전처럼 5문항 · 채점은 끝에</span></button>
+    <button onclick="startQuiz('order')"><span class="ic">📘</span><b>순서대로 풀기</b><span>단답형 15 + 서술형 9</span></button>
+    <button onclick="startQuiz('random')"><span class="ic">🔀</span><b>랜덤 풀기</b><span>24문항 섞기</span></button>
+    <button onclick="startQuiz('mock')"><span class="ic">📝</span><b>모의고사</b><span>단답형 5 + 서술형 1주제</span></button>
     <button onclick="startQuiz('wrong')"><span class="ic">❗</span><b>오답노트</b><span>틀린 문항 ${wn}개 다시 풀기</span></button>
-    <button onclick="cards()"><span class="ic">🃏</span><b>암기 카드</b><span>눌러서 정답 확인</span></button>
-    <button onclick="ess(0)"><span class="ic">✍️</span><b>서술형</b><span>3주제 지문 + 내 답안 메모</span></button>
-    <button class="wide" onclick="sheet()"><span class="ic">📄</span><b>정답 한눈에 보기</b><span>15문항 정답이 빨간색으로 들어간 전체 지문</span></button>
+    <button onclick="cards()"><span class="ic">🃏</span><b>암기 카드</b><span>24장 · 눌러서 정답 확인</span></button>
+    <button onclick="ess(0)"><span class="ic">✍️</span><b>서술형 지문</b><span>3주제 지문 + 모범 답안</span></button>
+    <button class="wide" onclick="startQuiz('erand')"><span class="ic">🎲</span><b>서술형 랜덤 뽑기</b><span>3주제 중 하나를 뽑아 소문항 3개 풀기</span></button>
+    <button class="wide" onclick="sheet()"><span class="ic">📄</span><b>정답 한눈에 보기</b><span>단답형 정답 + 서술형 모범 답안 전체</span></button>
   </div>
-  <button class="link" onclick="if(confirm('기록(맞힌 문제·오답노트·모의고사 횟수)을 지울까요? 서술형 메모는 남습니다.')){st.wrong={};st.right={};st.tries=0;save();home()}">학습 기록 초기화</button>`;
+  <button class="link" onclick="if(confirm('기록(맞힘·오답노트·모의고사 횟수)을 지울까요? 메모는 남습니다.')){st.wrong={};st.right={};st.tries=0;save();home()}">학습 기록 초기화</button>`;
 }
 
 let S;
 function startQuiz(mode){
-  let idx=Q.map((_,i)=>i);
+  let idx=ALL.map((_,i)=>i);
+  const sh=Q.map((_,i)=>i), topic=k=>EQ.map((e,j)=>e.k===k?NS+j:-1).filter(x=>x>=0);
   if(mode==="random")idx=shuffle(idx);
-  if(mode==="mock")idx=shuffle(idx).slice(0,5);
-  if(mode==="wrong"){idx=Object.keys(st.wrong).map(Number);if(!idx.length){alert("오답노트가 비어 있습니다.");return}idx=shuffle(idx)}
+  if(mode==="mock")idx=[...shuffle(sh).slice(0,5),...topic(Math.floor(Math.random()*ESS.length))];
+  if(mode==="erand")idx=topic(Math.floor(Math.random()*ESS.length));
+  if(mode==="wrong"){idx=Object.keys(st.wrong).map(Number).filter(i=>i<ALL.length);if(!idx.length){alert("오답노트가 비어 있습니다.");return}idx=shuffle(idx)}
   S={mode,idx,k:0,res:[]};
-  setTitle({order:"순서대로 풀기",random:"랜덤 풀기",mock:"모의고사",wrong:"오답노트"}[mode]);
+  setTitle({order:"순서대로 풀기",random:"랜덤 풀기",mock:"모의고사",wrong:"오답노트",erand:"서술형 랜덤 뽑기"}[mode]);
   ask();
 }
+function head(it,done){return `<div class="qhead"><span class="tag">${esc(it.s)}</span><span>${S.k+1} / ${S.idx.length}</span></div>
+   <div class="bar"><i style="width:${(S.k+(done?1:0))/S.idx.length*100}%"></i></div>`}
 function ask(){
-  const i=S.idx[S.k],q=Q[i];
-  app.innerHTML=`<div class="card">
-   <div class="qhead"><span class="tag">${esc(q.s)}</span><span>${S.k+1} / ${S.idx.length}</span></div>
-   <div class="bar"><i style="width:${S.k/S.idx.length*100}%"></i></div>
+  const i=S.idx[S.k],it=ALL[i];
+  if(it.type==="e"){askE(i,it);return}
+  app.innerHTML=`<div class="card">${head(it)}
    <div class="qnum">문제 ${S.k+1}</div>
-   <div class="stem">${stem(q,false)}</div>
+   <div class="stem">${stem(it,false)}</div>
    <input class="inp" id="inp" placeholder="빈칸에 들어갈 말을 입력하세요" autocomplete="off">
    <button class="btn p" onclick="check()">${S.mode==="mock"?"답안 제출":"정답 확인"}</button>
    <button class="btn g" onclick="check(true)">모르겠어요</button></div>`;
   const inp=document.getElementById("inp");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")check()};
 }
+function askE(i,it){
+  app.innerHTML=`<div class="card">${head(it)}
+   <div class="qnum">서술형 ${["I","II","III"][it.k]}-${it.n}</div>
+   <div class="stem">${esc(it.q)}</div>
+   <button class="link" onclick="const d=document.getElementById('ctx');d.style.display=d.style.display==='none'?'block':'none'">▼ 상황·자료·명제 보기</button>
+   <div id="ctx" class="ess" style="display:none;margin-top:8px">${ESS[it.k].html}</div>
+   <textarea id="ea" style="margin-top:12px" placeholder="핵심만 적어 보세요 (개조식 OK)">${esc(st.emem[i]||"")}</textarea>
+   <button class="btn p" onclick="showE(${i})">모범 답안 보기</button></div>`;
+  document.getElementById("ea").oninput=ev=>{st.emem[i]=ev.target.value;save()};
+}
+function showE(i){
+  const it=ALL[i],mine=st.emem[i]||"";
+  app.innerHTML=`<div class="card">${head(it,true)}
+   <div class="qnum">서술형 ${["I","II","III"][it.k]}-${it.n}</div>
+   <div class="stem">${esc(it.q)}</div>
+   ${mine?`<div class="judge" style="background:#f4f6fa;border:1px solid #d5dbe6"><span class="small">내 답</span><br>${br(esc(mine))}</div>`:""}
+   <div class="judge ok" style="background:#fff8f7;border-color:var(--ng)"><b style="color:var(--ng)">모범 답안</b><br>${br(it.a)}</div>
+   <div class="small" style="margin-top:10px">핵심 단어(굵은 글씨)를 다 썼으면 O, 빠진 게 있으면 X</div>
+   <div class="row"><button class="btn" style="background:var(--ok);color:#fff" onclick="selfE(${i},true)">O 맞힘</button>
+   <button class="btn" style="background:var(--ng);color:#fff" onclick="selfE(${i},false)">X 부족</button></div></div>`;
+}
+function selfE(i,ok){S.res.push({i,v:st.emem[i]||"",ok});mark(i,ok);next()}
 function check(skip){
-  const i=S.idx[S.k],q=Q[i],v=skip?"":document.getElementById("inp").value.trim();
+  const i=S.idx[S.k],q=ALL[i],v=skip?"":document.getElementById("inp").value.trim();
   const ok=!skip&&v!==""&&q.acc.some(a=>norm(a)===norm(v));
   S.res.push({i,v,ok}); mark(i,ok);
   if(S.mode==="mock"){next();return}
@@ -195,10 +278,8 @@ function check(skip){
 }
 function mark(i,ok){if(ok){st.right[i]=1;delete st.wrong[i]}else{st.wrong[i]=1}save()}
 function showJudge(i,v,ok){
-  const q=Q[i];
-  app.innerHTML=`<div class="card">
-   <div class="qhead"><span class="tag">${esc(q.s)}</span><span>${S.k+1} / ${S.idx.length}</span></div>
-   <div class="bar"><i style="width:${(S.k+1)/S.idx.length*100}%"></i></div>
+  const q=ALL[i];
+  app.innerHTML=`<div class="card">${head(q,true)}
    <div class="judge ${ok?"ok":"ng"}"><span class="mark">${ok?"O":"X"}</span>
      <div>${ok?"정답입니다!":"틀렸습니다."} ${v&&!ok?`<br><span class="small">내 답: ${esc(v)}</span>`:""}<br>정답: <span class="ans">${esc(q.a)}</span></div></div>
    <div class="stem" style="margin-top:14px">${stem(q,true)}</div>
@@ -209,38 +290,43 @@ function override(i){S.res[S.res.length-1].ok=true;mark(i,true);showJudge(i,S.re
 function next(){S.k++;if(S.k<S.idx.length)ask();else result()}
 function result(){
   if(S.mode==="mock"){st.tries++;save()}
-  const n=S.res.filter(r=>r.ok).length;
-  const wrongs=S.res.filter(r=>!r.ok);
+  const n=S.res.filter(r=>r.ok).length, wrongs=S.res.filter(r=>!r.ok);
+  const line=r=>{const it=ALL[r.i];return `<li>${r.ok?"✅":"❌"} ${qtitle(it)}${it.type==="s"&&!r.ok?`<br><span class="small">내 답: ${esc(r.v||"(빈칸)")}</span> <button class="link" onclick="mark(${r.i},true);this.outerHTML='<span class=small>→ 정답 처리됨</span>'">사실상 맞음</button>`:""}</li>`};
   app.innerHTML=`<div class="card res"><div class="small">${S.mode==="mock"?"모의고사 결과":"결과"}</div>
    <div class="big" style="color:${n===S.res.length?"var(--ok)":"var(--blue)"}">${n} / ${S.res.length}</div>
    <div>${n===S.res.length?"모두 맞혔습니다 👏":"틀린 문항은 오답노트에 들어갔습니다."}</div></div>
-   ${S.mode==="mock"?`<div class="card"><b>채점표</b><ol class="wl">${S.res.map(r=>`<li>${r.ok?"✅":"❌"} ${stem(Q[r.i],true)}${!r.ok?`<br><span class="small">내 답: ${esc(r.v||"(빈칸)")}</span> <button class="link" onclick="mark(${r.i},true);this.outerHTML='<span class=small>→ 정답 처리됨</span>'">사실상 맞음</button>`:""}</li>`).join("")}</ol></div>`
-   : wrongs.length?`<div class="card"><b>틀린 문항</b><ol class="wl">${wrongs.map(r=>`<li>${stem(Q[r.i],true)}</li>`).join("")}</ol></div>`:""}
+   ${S.mode==="mock"?`<div class="card"><b>채점표</b><ol class="wl">${S.res.map(line).join("")}</ol></div>`
+   : wrongs.length?`<div class="card"><b>틀린 문항</b><ol class="wl">${wrongs.map(line).join("")}</ol></div>`:""}
    <div class="row"><button class="btn g" onclick="home()">처음으로</button>
    ${Object.keys(st.wrong).length?`<button class="btn p" onclick="startQuiz('wrong')">오답 다시 풀기</button>`:`<button class="btn p" onclick="startQuiz('mock')">모의고사 다시</button>`}</div>`;
 }
 let C;
-function cards(){C={idx:shuffle(Q.map((_,i)=>i)),k:0,open:false};setTitle("암기 카드");card()}
+function cards(){C={idx:shuffle(ALL.map((_,i)=>i)),k:0,open:false};setTitle("암기 카드");card()}
 function card(){
-  const q=Q[C.idx[C.k]];
+  const it=ALL[C.idx[C.k]],N=ALL.length;
+  const body=it.type==="s"?stem(it,C.open):`<b>${["I","II","III"][it.k]}-${it.n}.</b> ${esc(it.q)}${C.open?`<div class="judge" style="background:#fff8f7;border:2px solid var(--ng);font-size:15px">${br(it.a)}</div>`:""}`;
   app.innerHTML=`<div class="card flash" onclick="C.open=!C.open;card()">
-   <div class="qhead"><span class="tag">${esc(q.s)}</span><span>${C.k+1} / ${Q.length}</span></div>
-   <div class="stem" style="margin-top:12px">${stem(q,C.open)}</div>
+   <div class="qhead"><span class="tag">${esc(it.s)}</span><span>${C.k+1} / ${N}</span></div>
+   <div class="stem" style="margin-top:12px">${body}</div>
    <div class="small" style="margin-top:12px;text-align:center">${C.open?"":"카드를 누르면 정답이 보입니다"}</div></div>
-   <div class="row"><button class="btn g" onclick="C.k=(C.k+Q.length-1)%Q.length;C.open=false;card()">◀ 이전</button>
-   <button class="btn p" onclick="C.k=(C.k+1)%Q.length;C.open=false;card()">다음 ▶</button></div>`;
+   <div class="row"><button class="btn g" onclick="C.k=(C.k+${N}-1)%${N};C.open=false;card()">◀ 이전</button>
+   <button class="btn p" onclick="C.k=(C.k+1)%${N};C.open=false;card()">다음 ▶</button></div>`;
 }
 function sheet(){
   setTitle("정답 한눈에 보기");
   let last="",h="";
-  Q.forEach((q,i)=>{if(q.s!==last){h+=`${last?"</ol></div>":""}<div class="card"><b>${esc(q.s)}</b><ol class="wl">`;last=q.s}h+=`<li>${stem(q,true)}</li>`});
-  app.innerHTML=h+"</ol></div>";
+  Q.forEach(q=>{if(q.s!==last){h+=`${last?"</ol></div>":""}<div class="card"><b>${esc(q.s)}</b><ol class="wl">`;last=q.s}h+=`<li>${stem(q,true)}</li>`});
+  h+="</ol></div>";
+  ESS.forEach((e,k)=>{h+=`<div class="card"><b>서술형 ${esc(e.t)}</b>`+EQ.filter(x=>x.k===k).map(x=>`<p style="margin:12px 0 4px"><b>${x.n}.</b> ${esc(x.q)}</p><div style="color:var(--ng);line-height:1.7;font-size:15px">${br(x.a)}</div>`).join("")+"</div>"});
+  app.innerHTML=h;
 }
 function ess(k){
-  setTitle("서술형");
+  setTitle("서술형 지문");
   const e=ESS[k];
   app.innerHTML=`<div class="tabs">${ESS.map((x,j)=>`<button class="${j===k?"on":""}" onclick="ess(${j})">${["I","II","III"][j]}</button>`).join("")}</div>
-   <div class="card ess"><b style="font-size:17px">${e.t}</b>${e.html}</div>
+   <div class="card ess"><b style="font-size:17px">${e.t}</b>${e.html}
+   <button class="btn g" onclick="const d=document.getElementById('ma');d.style.display=d.style.display==='none'?'block':'none'">모범 답안 보기/숨기기</button>
+   <div id="ma" style="display:none">${EQ.filter(x=>x.k===k).map(x=>`<p style="margin:12px 0 4px"><b>${x.n}.</b> ${esc(x.q)}</p><div style="color:var(--ng);line-height:1.7;font-size:15px">${br(x.a)}</div>`).join("")}</div></div>
    <div class="card"><b>내 답안 메모</b><div class="small">입력하면 이 브라우저에 자동 저장됩니다.</div>
    <textarea id="memo" placeholder="문제 1·2·3에 대한 답의 뼈대를 적어 보세요">${esc(st.memo[k]||"")}</textarea></div>`;
   document.getElementById("memo").oninput=ev=>{st.memo[k]=ev.target.value;save()};
