@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국방 AI 문제은행</title>
+<style>
+:root{--blue:#1d5fd1;--blue2:#e8f0fe;--ok:#14a05a;--ng:#e0362c;--ink:#1f2633;--sub:#6b7485;--bg:#f2f4f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink)}
+header{background:var(--blue);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0;flex:1}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:14px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{background:#fff;border:0;border-radius:14px;padding:18px 14px;text-align:left;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);font-family:inherit}
+.menu button b{display:block;font-size:17px;margin-bottom:4px;color:var(--ink)}
+.menu button span{font-size:13px;color:var(--sub)}
+.menu button .ic{font-size:26px;display:block;margin-bottom:6px}
+.menu button.wide{grid-column:1/-1}
+.stat{display:flex;gap:10px;text-align:center}
+.stat div{flex:1;background:var(--blue2);border-radius:10px;padding:10px 4px}
+.stat b{display:block;font-size:22px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--sub)}
+.bar{height:8px;background:#dde3ee;border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.tag{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:bold}
+.qnum{font-size:22px;font-weight:bold;color:var(--blue);margin:10px 0 6px}
+.stem{font-size:17px;line-height:1.75;word-break:keep-all}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--blue);margin:0 3px;text-align:center;color:var(--blue);font-weight:bold}
+.ans{color:var(--ng);font-weight:bold}
+input.inp{width:100%;font-size:18px;padding:14px;border:2px solid #cfd6e3;border-radius:12px;margin-top:14px;font-family:inherit}
+input.inp:focus{outline:none;border-color:var(--blue)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:10px;font-family:inherit}
+.btn.p{background:var(--blue);color:#fff}
+.btn.g{background:#e4e8ef;color:var(--ink)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.judge{margin-top:14px;border-radius:12px;padding:14px;font-size:16px;line-height:1.6}
+.judge.ok{background:#e6f6ee;border:2px solid var(--ok)}
+.judge.ng{background:#fdecea;border:2px solid var(--ng)}
+.judge .mark{font-size:44px;font-weight:bold;line-height:1}
+.judge.ok .mark{color:var(--ok)}.judge.ng .mark{color:var(--ng)}
+.small{font-size:13px;color:var(--sub)}
+.link{background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:13px;margin-top:8px;padding:0}
+.flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.res{text-align:center}
+.res .big{font-size:56px;font-weight:bold}
+.wl li{margin:8px 0;line-height:1.6}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+td,th{border:1px solid #d5dbe6;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--blue2)}
+.ess h3{margin:16px 0 6px;font-size:15px;color:var(--blue)}
+.ess p,.ess li{line-height:1.7;font-size:15px}
+.ess ul{padding-left:18px;margin:4px 0}
+textarea{width:100%;min-height:120px;font-size:15px;padding:10px;border:2px solid #cfd6e3;border-radius:10px;font-family:inherit}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;border:0;border-radius:10px;padding:10px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px}
+.tabs button.on{background:var(--blue);color:#fff;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">국방 AI 문제은행</h1><button id="homeBtn" onclick="home()" style="display:none">처음으로</button></header>
+<main id="app"></main>
+<script>
+const Q=[
+{s:"I. 정책·법제·거버넌스",t:"2025년 9월 8일 출범한 (___)는 대한민국 AI 정책을 설계하고 이행을 점검하는 대통령 직속 국가 컨트롤타워이다. AI 분야의 중장기 전략 수립, 범부처 AI 정책 조율, 국가 AI 컴퓨팅 센터 구축 및 AI 기본법 시행 관련 사항을 심의·의결하며, 세부 과제를 상시 기획하고 점검한다.",a:"국가인공지능전략위원회",acc:["국가인공지능전략위원회","국가AI전략위원회"]},
+{s:"I. 정책·법제·거버넌스",t:"(___)(유용원·부승찬 의원 등 33인, 2026.1.27. 발의)은 국방 분야가 「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」의 적용 대상에서 제외되어 국방인공지능을 체계적으로 규율할 별도의 법적 기반이 부재하다는 점을 제안이유로 든다.",a:"국방인공지능법안",acc:["국방인공지능법안","국방인공지능법","국방AI법안"]},
+{s:"I. 정책·법제·거버넌스",t:"현 정부 국정과제 '국방 AI 첨단기술 개발 및 활용체계 구축'의 실천과제는 법령·거버넌스 확립, 데이터관리체계 확립, (___)구축, AI획득절차 마련, R&D 집중투자, 국방AI 활성화의 6개이다.",a:"AI 데이터센터",acc:["AI데이터센터","인공지능데이터센터"]},
+{s:"II. 기술기획·획득·AX·소버린 AI",t:"「2025-2039 국방기술기획서」 인공지능 분야의 4대 국방전략기술은 지능형 전장인식·판단, (___), 스마트 전력지원, 국방 AI 플랫폼이다.",a:"지능형 통합 지휘결심",acc:["지능형통합지휘결심"]},
+{s:"II. 기술기획·획득·AX·소버린 AI",t:"방위사업청은 '신속하고 유연한 획득'을 위해 신속시범획득사업(2020년), 신속소요 신설(2023년), 통합소요기획 실시(2024년), (___) 신설(2025년)을 추진하였으나, 기존 획득절차 내 개선만으로는 한계가 있다고 진단하였다.",a:"애자일 개발 절차",acc:["애자일개발절차"]},
+{s:"II. 기술기획·획득·AX·소버린 AI",t:"국방기술 연구개발 중 소요가 결정되지 않았거나 예정되지 않은 무기체계에 적용하는 것을 목적으로 하는 혁신적이고 도전적인 기술개발은 (___) 연구개발사업이다.",a:"미래도전국방기술",acc:["미래도전국방기술"]},
+{s:"II. 기술기획·획득·AX·소버린 AI",t:"「국방첨단전력사업에 관한 법률안」(김병주·유용원 의원 등 16인, 2026.8.31. 발의)에서 핵심 임무수행 요구사항을 충족하는 최소한의 기능을 갖추어 최초로 배치되는 첨단전력체계를 (___)이라 한다.",a:"최소기능품",acc:["최소기능품"]},
+{s:"II. 기술기획·획득·AX·소버린 AI",t:"국방 AX거점은 민·군이 보안이 검증된 공간에서 국방데이터를 안전하게 활용하여 AI 연구·개발 및 실증을 수행하는 '(___)'으로서, 합참(용산)·육군(판교·대전)·해군·해병대(부산)·공군(양재)의 5개소에 구축된다.",a:"안심존",acc:["안심존"]},
+{s:"II. 기술기획·획득·AX·소버린 AI",t:"국방부는 국방특화 AI 모델을 ① 범용 독자 AI 모델 → ② (___) 특화 AI 모델 → ③ 전장 특화 AI 모델의 3단계로 발전시키고, 단계가 올라갈수록 공개 → 비공개 → 비밀 국방데이터를 학습하도록 설계하였다.",a:"국방 행정",acc:["국방행정"]},
+{s:"III. JADC2·전장 AI·지능형 KCCS·C5ISRT",t:"「Summary of the JADC2 Strategy」(미 국방부, 2022.3.)는 지휘통제의 3대 기능으로 (___), make sense, act를 제시한다.",a:"sense",acc:["sense"]},
+{s:"III. JADC2·전장 AI·지능형 KCCS·C5ISRT",t:"「Summary of the JADC2 Strategy」(미 국방부, 2022.3.)에서 5대 노력선(LOE)은 ① 데이터 엔터프라이즈, ② 인적 엔터프라이즈, ③ 기술 엔터프라이즈, ④ 핵 지휘통제·통신(NC2/NC3) 통합, ⑤ (___) 현대화이다.",a:"임무 파트너 정보 공유",acc:["임무파트너정보공유","missionpartnerinformationsharing"]},
+{s:"III. JADC2·전장 AI·지능형 KCCS·C5ISRT",t:"개전 하루 전 미 국방부는 자사 LLM을 완전 자율 살상무기에 사용하는 것을 거부한 앤트로픽을 '(___) 기업'으로 지정하였다.",a:"공급망 위험",acc:["공급망위험","supplychainrisk"]},
+{s:"III. JADC2·전장 AI·지능형 KCCS·C5ISRT",t:"합참의 KCCS 구축 로드맵에서 1단계는 클라우드 환경 구축 및 (___) AI 플랫폼 구현, 2단계는 전군 C4I 통합 기반 빅데이터 플랫폼과 분석형 AI 구현, 3단계는 완성형 AI 플랫폼 구축과 전 영역 센서-슈터 연결을 목표로 한다.",a:"생성형",acc:["생성형"]},
+{s:"III. JADC2·전장 AI·지능형 KCCS·C5ISRT",t:"CSBA 「Mosaic Warfare」(Clark·Patt·Schramm)는 원하는 C2 구조에 맞춰 네트워크를 구축하는 대신 통신 가용성에 근거하여 지휘관계를 설정하는 (___) C3를 제시한다.",a:"상황 중심(Context-Centric)",acc:["상황중심contextcentric","상황중심","contextcentric"]},
+{s:"III. JADC2·전장 AI·지능형 KCCS·C5ISRT",t:"2026년 2월 28일 개시된 미국의 대이란 작전명은 (___)이며, 이 작전에서 미국은 인공지능 기술을 활용해 개전 24시간 내 1,000여 개 표적을 타격하였다.",a:"장대한 분노 작전(Operation Epic Fury)",acc:["장대한분노작전operationepicfury","장대한분노작전","장대한분노","operationepicfury","epicfury"]}
+];
+const ESS=[
+{t:"I. 인공지능 체계 신속도입 방안",html:`
+<h3>상황(가정)</h3><p>공개 가중치 모델의 성능이 높아져 '드론 영상 실시간 위협 요약' 기능을 6개월이면 구현할 수 있게 되었다. 그러나 현행 절차로는 배치까지 다음 다섯 단계를 차례로 거친다. AI 모델의 세대 교체 주기는 약 12개월이다.</p>
+<table><tr><th>단계</th><th>소요 기간(가정)</th></tr>
+<tr><td>① 국방기술기획서 등재와 과제 선정</td><td>12개월</td></tr><tr><td>② 차년도 예산 편성·확정</td><td>12개월</td></tr>
+<tr><td>③ 연구개발(기능 구현)</td><td>6개월</td></tr><tr><td>④ 시험평가</td><td>6개월</td></tr>
+<tr><td>⑤ 보안 인증과 국방데이터 접근 승인</td><td>6개월</td></tr><tr><th>합계</th><th>42개월</th></tr></table>
+<h3>자료</h3><ul>
+<li>방위사업청 「임무형 소요기획 및 통합획득 방안」: 신속시범획득(2020), 신속소요(2023), 통합소요기획(2024) 등의 제도를 도입하였으나 기존 획득절차 안의 개선만으로는 한계가 있다고 진단하였다.</li>
+<li>「방위사업관리규정」 제134조: 신속연구개발기본계획서에는 시제품 개발기간(24개월)과 신속소요의 전력화 시기(예산편성일로부터 5년)를 반영한다.</li>
+<li>「국방첨단전력사업에 관한 법률안」(이하 첨단전력법안): 임무 중심의 첨단소요 결정(제6조), 목표성능·일정·비용을 개략 설정한 뒤 점진적으로 구체화하는 추진계획과 경쟁적 기술대화(제8조), 최소기능품을 먼저 배치하고 반복 개량하는 유기적 순환개발(제11조), 결과가 확정되면 시험평가로 간주하는 실사용평가(제16조).</li>
+<li>「국방인공지능법안」(이하 국방AI 법안) 제14조: 신속한 전력화가 필요하거나 기술적 혁신성이 인정되면 획득 절차를 별도로 정할 수 있다.</li>
+<li>국방부 「AI 정책 추진방향」(2026.9.): AX 스프린트는 과제당 3–6개월 집중 실증한다.</li></ul>
+<h3>명제</h3><ul><li>명제 1: 문서 사슬을 추적할 수 없는 기술은 과제가 되지 못한다.</li><li>명제 2: AI 획득의 단위는 완성품이 아니라 최소기능품과 순환개발이다.</li><li>명제 3: 실증이 기반보다 앞서면 시범사업은 전력이 되지 못한다.</li></ul>
+<h3>문제</h3><ol>
+<li>42개월 가운데 기술이 차지하는 시간과 제도가 차지하는 시간의 비중을 계산하고, 배치 시점의 체계가 착수 시점에 고른 모델보다 몇 세대 뒤처지는지 밝히시오. 가장 먼저 줄여야 할 단계 둘을 이유와 함께 고르시오.</li>
+<li>자료의 수단들이 표의 어느 단계를 줄이는지 대응시키시오. 어떤 수단으로도 줄지 않고 남는 단계가 무엇이며 왜 남는지 밝히시오.</li>
+<li>신속도입이 희생하는 것을 검증·책임·예산 정당성 가운데 하나 골라, 속도를 잃지 않으면서 이를 보완할 장치를 설계하시오. 그 신속도입을 멈춰야 할 조건도 하나 제시하시오.</li></ol>`},
+{t:"II. 소버린 AI 보유 필요성 및 방안",html:`
+<h3>상황(가정)</h3><p>2027년도 예산 심사에서 국방부가 '국방 소버린 AI 확보' 사업을 요구하였다. 예산 당국은 이렇게 반문하였다. "글로벌 최고 성능 모델을 계약으로 도입하면 더 싸고 성능도 높다. 따로 보유해야 하는 이유는 무엇이며, 보유한다면 무엇을 보유하겠다는 것인가?" 국방부가 AI를 적용하려는 세 기능의 조건은 다음과 같다.</p>
+<table><tr><th>기능</th><th>다루는 데이터</th><th>모델이 중단될 때의 피해(가정)</th></tr>
+<tr><td>국방행정(문서 작성·검색)</td><td>공개·비공개</td><td>업무 지연</td></tr>
+<tr><td>정보분석(영상·신호 요약)</td><td>비공개·비밀</td><td>판단 지연</td></tr>
+<tr><td>표적·지휘결심 지원</td><td>비밀</td><td>작전 중단</td></tr></table>
+<h3>자료</h3><ul>
+<li>한국군 지휘통제체계가 외산 AI 위에 구축될 때의 3대 위협은 ① 기업의 정책 변경 한 번에 작전 수행 능력이 흔들리는 것, ② 핵심 데이터의 외국계 기업 종속, ③ 공급 차단 등 유사시 지휘통제체계의 붕괴이다.</li>
+<li>미 국방부는 자사 언어모델을 완전 자율 살상무기에 쓰는 것을 거부한 미국 기업 앤트로픽을 '공급망 위험' 기업으로 지정하였다.</li>
+<li>국방특화 AI 모델을 범용 독자 모델 → 국방행정 특화 모델 → 전장 특화 모델의 3단계로 발전시킨다.</li>
+<li>가정: 국산 독자 모델의 성능은 글로벌 최고 모델의 95% 수준이며, 학습과 추론에 쓰는 GPU는 전량 수입한다.</li></ul>
+<h3>명제</h3><ul><li>명제 1: 소버린 AI의 핵심은 모델이 아니라 데이터·인터페이스·평가 주권이다.</li><li>명제 2: 기술 우위는 전략적 승리를 보장하지 않는다.</li><li>명제 3: 한국군의 해법은 병행 전력화·계층 분업·주권 코어의 동시 확보이다.</li></ul>
+<h3>문제</h3><ol>
+<li>3대 위협을 '계약 조건으로 막을 수 있는 위협'과 '보유하지 않으면 막을 수 없는 위협'으로 나누어 예산 당국의 반문에 답하시오. 앤트로픽 사례의 위험이 공급사의 국적에서 나오는지 통제권의 소재에서 나오는지 판정하여 논거에 포함하시오.</li>
+<li>인프라·모델 가중치·데이터·인터페이스·평가의 다섯 계층 가운데 국가가 반드시 보유할 것과 빌려 써도 되는 것을 가르시오. 이어서 표의 세 기능에 모델을 어떻게 달리 배치할지 제시하시오.</li>
+<li>자신의 방안이 실패하는 상황을 하나 들고, 방안을 뒤집어야 할 조건을 제시하시오.</li></ol>`},
+{t:"III. 공학도 측면에서의 국방인공지능 개선 방안",html:`
+<h3>상황(가정)</h3><p>방산 기업이 합참에 '지능형 지휘결심 지원체계' 설계안을 제출하였다. 당신은 이 설계안을 검토하는 공학을 전공한 기술사무관이다.</p>
+<table><tr><th>항목</th><th>설계안의 내용</th></tr>
+<tr><td>(가)</td><td>전장 데이터로 사전학습한 하나의 대형 언어모델이 표적 식별부터 방책 추천까지 모두 수행한다</td></tr>
+<tr><td>(나)</td><td>모델은 작전 중 들어오는 데이터로 실시간 지속 학습하여 최신 상황을 반영한다</td></tr>
+<tr><td>(다)</td><td>성능이 가장 높은 상용 언어모델을 군 데이터센터로 옮겨 온프레미스로 운용한다</td></tr>
+<tr><td>(라)</td><td>인적 개입은 지휘관의 최종 승인 버튼으로 보장한다</td></tr></table>
+<h3>자료</h3><ul>
+<li>국방AI 법안 제3조③: 자동화된 결정이 사람의 생명 또는 신체에 중대한 위해를 발생하게 할 우려가 있는 경우에는 인적 개입이 보장되도록 하여야 한다.</li>
+<li>기술 요소: 특화 인식 모델, 검색증강생성(RAG), 국방 데이터 적응 학습(DAPT·SFT), sLLM·온디바이스 AI, 연결 규약(MCP), 평가셋.</li></ul>
+<h3>명제</h3><ul><li>명제 1: 인적 개입은 선언이 아니라 측정 지표여야 한다.</li><li>명제 2: 소버린 AI의 핵심은 모델이 아니라 데이터·인터페이스·평가 주권이다.</li><li>명제 3: 한국군의 해법은 병행 전력화·계층 분업·주권 코어의 동시 확보이다.</li></ul>
+<h3>문제</h3><ol>
+<li>설계안 (가)–(라) 가운데 셋을 골라 각각의 공학적 결함을 지적하고 수정안을 쓰시오.</li>
+<li>'인적 개입 보장'(제3조③)과 '주권'(명제 7)이라는 정책 요구를 공학자가 시험할 수 있는 요구사항으로 하나씩 번역하시오. 요구사항마다 측정 지표와 시험 방법을 밝히시오.<br><span class="small">※ 원본에 '명제 7'로 적혀 있으나 이 문항의 명제는 1~3번뿐입니다. 뜻으로는 명제 2로 보입니다.</span></li>
+<li>공학적 개선만으로는 풀리지 않고 제도가 바뀌어야 풀리는 문제를 하나 들고, 공학도로서 정책 결정자에게 무엇을 요구할지 제시하시오.</li></ol>`}
+];
+const KEY="dfai_bank_v1";
+let st=JSON.parse(localStorage.getItem(KEY)||"{}");
+st.wrong=st.wrong||{}; st.right=st.right||{}; st.memo=st.memo||{}; st.tries=st.tries||0;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const norm=x=>x.toLowerCase().replace(/[\s()（）\[\]'"`·.,\-_~]/g,"");
+const app=document.getElementById("app");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function stem(q,show){return esc(q.t).replace("(___)",show?`(<span class="ans">${esc(q.a)}</span>)`:`(<span class="blank">　?　</span>)`)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setTitle(t){document.getElementById("ttl").textContent=t;document.getElementById("homeBtn").style.display=t==="국방 AI 문제은행"?"none":"inline-block"}
+
+function home(){
+  setTitle("국방 AI 문제은행");
+  const mastered=Q.filter((_,i)=>st.right[i]&&!st.wrong[i]).length, wn=Object.keys(st.wrong).length;
+  app.innerHTML=`
+  <div class="card"><div class="stat">
+    <div><b>${mastered}/${Q.length}</b><span>맞힌 단답형</span></div>
+    <div><b>${wn}</b><span>오답노트</span></div>
+    <div><b>${st.tries}</b><span>모의고사 횟수</span></div></div>
+    <div class="bar" style="margin-top:12px"><i style="width:${mastered/Q.length*100}%"></i></div>
+    <div class="small">시험: 단답형 5문제(15문항 중 출제) · 서술형 1문제(3주제 중 출제)</div></div>
+  <div class="menu">
+    <button onclick="startQuiz('order')"><span class="ic">📘</span><b>순서대로 풀기</b><span>단답형 15문항 전체</span></button>
+    <button onclick="startQuiz('random')"><span class="ic">🔀</span><b>랜덤 풀기</b><span>15문항 순서 섞기</span></button>
+    <button onclick="startQuiz('mock')"><span class="ic">📝</span><b>모의고사</b><span>실전처럼 5문항 · 채점은 끝에</span></button>
+    <button onclick="startQuiz('wrong')"><span class="ic">❗</span><b>오답노트</b><span>틀린 문항 ${wn}개 다시 풀기</span></button>
+    <button onclick="cards()"><span class="ic">🃏</span><b>암기 카드</b><span>눌러서 정답 확인</span></button>
+    <button onclick="ess(0)"><span class="ic">✍️</span><b>서술형</b><span>3주제 지문 + 내 답안 메모</span></button>
+    <button class="wide" onclick="sheet()"><span class="ic">📄</span><b>정답 한눈에 보기</b><span>15문항 정답이 빨간색으로 들어간 전체 지문</span></button>
+  </div>
+  <button class="link" onclick="if(confirm('기록(맞힌 문제·오답노트·모의고사 횟수)을 지울까요? 서술형 메모는 남습니다.')){st.wrong={};st.right={};st.tries=0;save();home()}">학습 기록 초기화</button>`;
+}
+
+let S;
+function startQuiz(mode){
+  let idx=Q.map((_,i)=>i);
+  if(mode==="random")idx=shuffle(idx);
+  if(mode==="mock")idx=shuffle(idx).slice(0,5);
+  if(mode==="wrong"){idx=Object.keys(st.wrong).map(Number);if(!idx.length){alert("오답노트가 비어 있습니다.");return}idx=shuffle(idx)}
+  S={mode,idx,k:0,res:[]};
+  setTitle({order:"순서대로 풀기",random:"랜덤 풀기",mock:"모의고사",wrong:"오답노트"}[mode]);
+  ask();
+}
+function ask(){
+  const i=S.idx[S.k],q=Q[i];
+  app.innerHTML=`<div class="card">
+   <div class="qhead"><span class="tag">${esc(q.s)}</span><span>${S.k+1} / ${S.idx.length}</span></div>
+   <div class="bar"><i style="width:${S.k/S.idx.length*100}%"></i></div>
+   <div class="qnum">문제 ${S.k+1}</div>
+   <div class="stem">${stem(q,false)}</div>
+   <input class="inp" id="inp" placeholder="빈칸에 들어갈 말을 입력하세요" autocomplete="off">
+   <button class="btn p" onclick="check()">${S.mode==="mock"?"답안 제출":"정답 확인"}</button>
+   <button class="btn g" onclick="check(true)">모르겠어요</button></div>`;
+  const inp=document.getElementById("inp");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")check()};
+}
+function check(skip){
+  const i=S.idx[S.k],q=Q[i],v=skip?"":document.getElementById("inp").value.trim();
+  const ok=!skip&&v!==""&&q.acc.some(a=>norm(a)===norm(v));
+  S.res.push({i,v,ok}); mark(i,ok);
+  if(S.mode==="mock"){next();return}
+  showJudge(i,v,ok);
+}
+function mark(i,ok){if(ok){st.right[i]=1;delete st.wrong[i]}else{st.wrong[i]=1}save()}
+function showJudge(i,v,ok){
+  const q=Q[i];
+  app.innerHTML=`<div class="card">
+   <div class="qhead"><span class="tag">${esc(q.s)}</span><span>${S.k+1} / ${S.idx.length}</span></div>
+   <div class="bar"><i style="width:${(S.k+1)/S.idx.length*100}%"></i></div>
+   <div class="judge ${ok?"ok":"ng"}"><span class="mark">${ok?"O":"X"}</span>
+     <div>${ok?"정답입니다!":"틀렸습니다."} ${v&&!ok?`<br><span class="small">내 답: ${esc(v)}</span>`:""}<br>정답: <span class="ans">${esc(q.a)}</span></div></div>
+   <div class="stem" style="margin-top:14px">${stem(q,true)}</div>
+   ${!ok&&v?`<button class="link" onclick="override(${i})">띄어쓰기·표기만 다르고 사실상 맞았어요 → 정답 처리</button>`:""}
+   <button class="btn p" onclick="next()">${S.k+1<S.idx.length?"다음 문제":"결과 보기"}</button></div>`;
+}
+function override(i){S.res[S.res.length-1].ok=true;mark(i,true);showJudge(i,S.res[S.res.length-1].v,true)}
+function next(){S.k++;if(S.k<S.idx.length)ask();else result()}
+function result(){
+  if(S.mode==="mock"){st.tries++;save()}
+  const n=S.res.filter(r=>r.ok).length;
+  const wrongs=S.res.filter(r=>!r.ok);
+  app.innerHTML=`<div class="card res"><div class="small">${S.mode==="mock"?"모의고사 결과":"결과"}</div>
+   <div class="big" style="color:${n===S.res.length?"var(--ok)":"var(--blue)"}">${n} / ${S.res.length}</div>
+   <div>${n===S.res.length?"모두 맞혔습니다 👏":"틀린 문항은 오답노트에 들어갔습니다."}</div></div>
+   ${S.mode==="mock"?`<div class="card"><b>채점표</b><ol class="wl">${S.res.map(r=>`<li>${r.ok?"✅":"❌"} ${stem(Q[r.i],true)}${!r.ok?`<br><span class="small">내 답: ${esc(r.v||"(빈칸)")}</span> <button class="link" onclick="mark(${r.i},true);this.outerHTML='<span class=small>→ 정답 처리됨</span>'">사실상 맞음</button>`:""}</li>`).join("")}</ol></div>`
+   : wrongs.length?`<div class="card"><b>틀린 문항</b><ol class="wl">${wrongs.map(r=>`<li>${stem(Q[r.i],true)}</li>`).join("")}</ol></div>`:""}
+   <div class="row"><button class="btn g" onclick="home()">처음으로</button>
+   ${Object.keys(st.wrong).length?`<button class="btn p" onclick="startQuiz('wrong')">오답 다시 풀기</button>`:`<button class="btn p" onclick="startQuiz('mock')">모의고사 다시</button>`}</div>`;
+}
+let C;
+function cards(){C={idx:shuffle(Q.map((_,i)=>i)),k:0,open:false};setTitle("암기 카드");card()}
+function card(){
+  const q=Q[C.idx[C.k]];
+  app.innerHTML=`<div class="card flash" onclick="C.open=!C.open;card()">
+   <div class="qhead"><span class="tag">${esc(q.s)}</span><span>${C.k+1} / ${Q.length}</span></div>
+   <div class="stem" style="margin-top:12px">${stem(q,C.open)}</div>
+   <div class="small" style="margin-top:12px;text-align:center">${C.open?"":"카드를 누르면 정답이 보입니다"}</div></div>
+   <div class="row"><button class="btn g" onclick="C.k=(C.k+Q.length-1)%Q.length;C.open=false;card()">◀ 이전</button>
+   <button class="btn p" onclick="C.k=(C.k+1)%Q.length;C.open=false;card()">다음 ▶</button></div>`;
+}
+function sheet(){
+  setTitle("정답 한눈에 보기");
+  let last="",h="";
+  Q.forEach((q,i)=>{if(q.s!==last){h+=`${last?"</ol></div>":""}<div class="card"><b>${esc(q.s)}</b><ol class="wl">`;last=q.s}h+=`<li>${stem(q,true)}</li>`});
+  app.innerHTML=h+"</ol></div>";
+}
+function ess(k){
+  setTitle("서술형");
+  const e=ESS[k];
+  app.innerHTML=`<div class="tabs">${ESS.map((x,j)=>`<button class="${j===k?"on":""}" onclick="ess(${j})">${["I","II","III"][j]}</button>`).join("")}</div>
+   <div class="card ess"><b style="font-size:17px">${e.t}</b>${e.html}</div>
+   <div class="card"><b>내 답안 메모</b><div class="small">입력하면 이 브라우저에 자동 저장됩니다.</div>
+   <textarea id="memo" placeholder="문제 1·2·3에 대한 답의 뼈대를 적어 보세요">${esc(st.memo[k]||"")}</textarea></div>`;
+  document.getElementById("memo").oninput=ev=>{st.memo[k]=ev.target.value;save()};
+}
+home();
+</script>
+</body>
+</html>
